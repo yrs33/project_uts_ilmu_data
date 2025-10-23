@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Analisis Dataset Heart Disease</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light p-4">
+  <div class="container">
+    <h1 class="text-center mb-4">Analisis Dataset Heart Disease</h1>
+
+    <h3>📋 1️⃣ Missing Value</h3>
+    {{ missing_table | safe }}
+
+    <h3>⚠️ 2️⃣ Outlier (IQR)</h3>
+    {{ outlier_table | safe }}
+
+    <h3>📊 3️⃣ Statistik Deskriptif</h3>
+    {{ stats_desc | safe }}
+
+    <hr>
+
+    <h3>📈 4️⃣ Visualisasi</h3>
+    <div class="row">
+      {% for img in plots %}
+      <div class="col-md-6 mb-4 text-center">
+        <img src="{{ url_for('static', filename='img/' + img) }}" class="img-fluid rounded shadow">
+        <p class="mt-2"><strong>{{ img.split('.')[0].replace('_',' ').title() }}</strong></p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>
